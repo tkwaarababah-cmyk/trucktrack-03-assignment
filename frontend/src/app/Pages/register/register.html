@@ -1,0 +1,38 @@
+<main class="page">
+  <section class="card">
+    @if (done()) {
+      <h1>Account created</h1>
+      <p class="sub">You can sign in now.</p>
+      <a class="btn" routerLink="/login">Sign in</a>
+    } @else {
+      <h1>Create account<span>.</span></h1>
+      <p class="sub">Join TruckTrack as a driver.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label>Full name <input formControlName="fullName" autocomplete="name"></label>
+        @if (invalid('fullName')) { <small>Full name is required.</small> }
+
+        <label>Email <input type="email" formControlName="email" autocomplete="email"></label>
+        @if (invalid('email')) { <small>Enter a valid email.</small> }
+
+        <label>Phone <input type="tel" formControlName="phoneNumber" autocomplete="tel"></label>
+        @if (invalid('phoneNumber')) { <small>Enter 9 to 15 digits.</small> }
+
+        <label>Password <input type="password" formControlName="password" autocomplete="new-password"></label>
+        @if (invalid('password')) { <small>At least 8 characters with uppercase, lowercase and a number.</small> }
+
+        <label>Confirm password <input type="password" formControlName="confirm" autocomplete="new-password"></label>
+        @if (form.controls.confirm.touched && form.controls.confirm.value !== form.controls.password.value) {
+          <small>Passwords do not match.</small>
+        }
+
+        @if (error()) { <small role="alert">{{ error() }}</small> }
+
+        <button class="btn" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Creating...' : 'Create account' }}
+        </button>
+      </form>
+      <p class="sub">Already have an account? <a routerLink="/login">Sign in</a></p>
+    }
+  </section>
+</main>

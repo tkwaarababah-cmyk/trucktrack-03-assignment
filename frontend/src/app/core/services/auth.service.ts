@@ -15,6 +15,11 @@ export class AuthService {
       .post<LoginResponse>(`${environment.apiUrl}/auth/login`, body)
       .pipe(tap((res) => this.saveSession(res))); // tap allows us to save the token.
   }
+
+    register(body: { fullName: string; email: string; phoneNumber: string; password: string }): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/auth/register`, body);
+  }
+  
   // the token info is part of every http request.
   getToken(): string | null {
     if (!this.isBrowser) return null;

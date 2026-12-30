@@ -43,3 +43,18 @@ public class ChangePasswordRequestDtoValidator : AbstractValidator<ChangePasswor
             .WithMessage("The new password must be different from the current password.");
     }
 }
+public class RegisterRequestValidator : AbstractValidator<RegisterRequestDto>
+{
+    public RegisterRequestValidator()
+    {
+        RuleFor(x => x.FullName).NotEmpty().MaximumLength(100);
+        RuleFor(x => x.Email).NotEmpty().EmailAddress().MaximumLength(100);
+        RuleFor(x => x.PhoneNumber).NotEmpty().Matches(@"^\+?[0-9]{9,15}$");
+        RuleFor(x => x.Password)
+            .NotEmpty()
+            .MinimumLength(8)
+            .Matches("[A-Z]").WithMessage("Password needs an uppercase letter.")
+            .Matches("[a-z]").WithMessage("Password needs a lowercase letter.")
+            .Matches("[0-9]").WithMessage("Password needs a number.");
+    }
+}

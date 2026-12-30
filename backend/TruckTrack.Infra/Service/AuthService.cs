@@ -14,7 +14,7 @@ namespace TruckTrack.Infra.Service
         IPasswordHasher hasher,
         ITokenService tokens,
         IValidator<CreateAccountRequestDto> createAccountValidator,
-        IValidator<ChangePasswordRequestDto> changePasswordValidator) : IAuthService
+        IValidator<ChangePasswordRequestDto> changePasswordValidator,IValidator<RegisterRequestDto> registerValidator ): IAuthService
     {
         public async Task<LoginResponseDto> LoginAsync(LoginRequestDto dto)
         {
@@ -81,6 +81,32 @@ namespace TruckTrack.Infra.Service
 
             user.PasswordHash = hasher.Hash(dto.NewPassword);
             user.MustChangePassword = false;
+            await users.SaveChangesAsync();
+        }
+        public async Task RegisterAsync(RegisterRequestDto dto)
+        {
+            await registerValidator.ValidateAndThrowAsync(dto);
+
+            var email = dto.Email.Trim().ToLowerInvariant();
+            if (await users.GetByEmailAsync(email) is not null)
+                throw new ConflictException("A user with this email already exists.");
+
+            var role = await users.GetRoleByNameAsync(RoleNames.Driver)
+                ?? throw new BusinessRuleException("Invalid role.");
+
+            var user = new User
+            {
+                RoleId = role.Id,
+                Role = role,
+                FullName = dto.FullName.Trim(),
+                Email = email,
+                PhoneNumber = dto.PhoneNumber.Trim(),
+                PasswordHash = hasher.Hash(dto.Password),
+                IsActive = true,
+                MustChangePassword = false
+            };
+
+            await users.AddAsync(user);
             await users.SaveChangesAsync();
         }
     }

@@ -7,5 +7,6 @@ namespace TruckTrack.Core.Service
         Task<LoginResponseDto> LoginAsync(LoginRequestDto dto);
         Task<CreateAccountResponseDto> CreateAccountAsync(CreateAccountRequestDto dto);
         Task ChangePasswordAsync(int userId, ChangePasswordRequestDto dto);
+        Task RegisterAsync(RegisterRequestDto dto);
     }
 }

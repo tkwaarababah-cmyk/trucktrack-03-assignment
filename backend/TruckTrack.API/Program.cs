@@ -107,8 +107,8 @@ builder.Services.AddScoped<IValidator<ChangePasswordRequestDto>, ChangePasswordR
 builder.Services.AddScoped<IValidator<UpdateProfileRequestDto>, UpdateProfileRequestDtoValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateCustomerRequestDtoValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<AssignTripRequestDtoValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<CancelTripRequestDtoValidator>(); 
-
+builder.Services.AddValidatorsFromAssemblyContaining<CancelTripRequestDtoValidator>();
+builder.Services.AddScoped<IValidator<RegisterRequestDto>, RegisterRequestValidator>();
 // The TruckDtoValidator..
 builder.Services.AddValidatorsFromAssemblyContaining<TruckRequestDtoValidator>();
 // registering the db context here..
