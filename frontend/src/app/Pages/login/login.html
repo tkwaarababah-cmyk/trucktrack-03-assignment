@@ -72,7 +72,12 @@
               @if (errPw()) {
                 <p id="tt-pw-err" class="swap" style="margin: 0; font-size: 13px; color: #FFA89B">{{ errPw() }}</p>
               }
+              <a routerLink="/forgot-password"
+               style="align-self: flex-end; 
+               font-size: 13px; color: #7F9CFF"
+               >Forgot password?</a>
             </div>
+            
 
             <button type="submit" class="cta" [disabled]="mode() !== 'idle'" [attr.aria-busy]="mode() !== 'idle' ? 'true' : 'false'" style="margin-top: 10px">
               @if (mode() === 'loading') {
@@ -81,6 +86,9 @@
                 <span style="display: inline-flex; align-items: center; gap: 10px">Sign in<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
               }
             </button>
+            <p style="margin: 0; text-align: center; font-size: 14px; color: #A9B4CF">
+              Don't have an account? <a routerLink="/register" style="color: #7F9CFF">Create account</a>
+            </p>
           </form>
         } @else {
           <div class="swap" role="status" aria-live="polite" style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 6px 0">
