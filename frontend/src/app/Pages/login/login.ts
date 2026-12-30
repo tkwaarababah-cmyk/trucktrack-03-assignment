@@ -162,7 +162,7 @@ export class Login implements OnInit, OnDestroy {
           this.mode.set('idle');
           this.formError.set(
             err.status === 401
-              ? 'That email and password don’t match. Try again.'
+              ? 'Invalid email or password.'
               : err.status === 0
                 ? 'Cannot reach the server. Is the API running?'
                 : 'Something went wrong. Please try again.',
