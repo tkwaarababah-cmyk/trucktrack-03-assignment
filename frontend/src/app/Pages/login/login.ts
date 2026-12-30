@@ -11,12 +11,13 @@ import {
   inject,
   signal,
   viewChild,
+  
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink,ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { GlobeElementKey, GlobeElements, GlobeJourney } from './globe-journey';
 
@@ -54,11 +55,16 @@ export class Login implements OnInit, OnDestroy {
   readonly errEmail = signal('');
   readonly errPw = signal('');
   readonly formError = signal('');
+  private readonly success = inject(ActivatedRoute).snapshot.queryParamMap.get('success');
 
   readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
+   readonly successMessage =
+    this.success === 'registered' ? 'Account created. You can sign in now.'
+    : this.success === 'reset' ? 'Password changed. Sign in with your new password.'
+    : ''
 
   constructor() {
     // Browser only (never during SSR/prerender): mouse spotlight + the truck journey on the globe.

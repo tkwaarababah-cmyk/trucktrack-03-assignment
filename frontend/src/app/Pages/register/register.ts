@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -12,7 +12,7 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class Register {
   private readonly auth = inject(AuthService);
-
+private readonly router = inject(Router);
   readonly loading = signal(false);
   readonly done = signal(false);
   readonly error = signal('');
@@ -37,8 +37,8 @@ export class Register {
 
     this.loading.set(true);
     this.error.set('');
-    this.auth.register(body).subscribe({
-      next: () => this.done.set(true),
+    this.auth.register({ ...body, confirmPassword: confirm }).subscribe({
+       next: () => this.router.navigate(['/login'], { queryParams: { success: 'registered' } }),
       error: (e: HttpErrorResponse) => {
         this.loading.set(false);
         this.error.set(e.status === 409 ? 'This email is already registered.' : 'Something went wrong. Please try again.');

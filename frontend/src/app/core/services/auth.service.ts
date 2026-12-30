@@ -15,16 +15,17 @@ export class AuthService {
       .post<LoginResponse>(`${environment.apiUrl}/auth/login`, body)
       .pipe(tap((res) => this.saveSession(res))); // tap allows us to save the token.
   }
-
-    register(body: { fullName: string; email: string; phoneNumber: string; password: string }): Observable<void> {
+register(body: { fullName: string; email: string;
+   phoneNumber: string; password: string;
+    confirmPassword: string }): Observable<void> {
     return this.http.post<void>(`${environment.apiUrl}/auth/register`, body);
   }
     forgotPassword(email: string): Observable<void> {
     return this.http.post<void>(`${environment.apiUrl}/auth/forgot-password`, { email });
   }
 
-  resetPassword(token: string, newPassword: string): Observable<void> {
-    return this.http.post<void>(`${environment.apiUrl}/auth/reset-password`, { token, newPassword });
+  resetPassword(token: string, newPassword: string, confirmPassword: string): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/auth/reset-password`, { token, newPassword, confirmPassword });
   }
   // the token info is part of every http request.
   getToken(): string | null {

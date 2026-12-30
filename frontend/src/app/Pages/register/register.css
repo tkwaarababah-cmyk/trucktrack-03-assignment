@@ -21,13 +21,11 @@
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
 }
 .card::before {
-  content: '';
+  content: 'TruckTrack';
   display: block;
-  width: 28px;
-  height: 3px;
-  margin-bottom: 20px;
-  background: #1245ff;
-  box-shadow: 0 0 12px #1245ff;
+  margin-bottom: 24px;
+  font: 700 22px Poppins, sans-serif;
+  color: #fff;
 }
 h1 { margin: 0 0 10px; font: 600 clamp(30px, 8vw, 40px) / 1.15 Poppins, sans-serif; letter-spacing: -1px; }
 h1 span { color: #3d6bff; }
