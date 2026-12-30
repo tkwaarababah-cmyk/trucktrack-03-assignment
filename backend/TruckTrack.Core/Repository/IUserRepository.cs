@@ -16,5 +16,6 @@ namespace TruckTrack.Core.Repository
         // get users with specific role. [their IDs]
         Task<List<int>> GetActiveUserIdsByRoleAsync(string roleName);
         Task<List<User>> GetDriversAsync();
+        Task<User?> GetByResetTokenHashAsync(string tokenHash);
     }
 }

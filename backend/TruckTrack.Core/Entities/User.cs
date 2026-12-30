@@ -14,5 +14,7 @@
         public DateTime? LicenceExpiry { get; set; }
         public bool IsActive { get; set; } = true;
         public bool MustChangePassword { get; set; } = true;
+        public string? PasswordResetTokenHash { get; set; }
+        public DateTime? PasswordResetExpiresAt { get; set; }
     }
 }

@@ -44,5 +44,20 @@ namespace TruckTrack.API.Controllers
             await authService.RegisterAsync(dto);
             return StatusCode(StatusCodes.Status201Created);
         }
+        [AllowAnonymous]
+        [HttpPost("forgot-password")]
+        public async Task<ActionResult> ForgotPassword(ForgotPasswordRequestDto dto)
+        {
+            await authService.ForgotPasswordAsync(dto);
+            return NoContent();
+        }
+
+        [AllowAnonymous]
+        [HttpPost("reset-password")]
+        public async Task<ActionResult> ResetPassword(ResetPasswordRequestDto dto)
+        {
+            await authService.ResetPasswordAsync(dto);
+            return NoContent();
+        }
     }
 }

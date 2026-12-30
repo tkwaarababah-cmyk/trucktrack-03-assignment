@@ -22,6 +22,7 @@ using TruckTrack.Infra.Repository;
 using TruckTrack.Infra.Security;
 using TruckTrack.Infra.Service;
 using TruckTrack.Infra.Storage;
+using static TruckTrack.Core.Validators.RegisterRequestValidator;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -109,6 +110,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateCustomerRequestDtoVal
 builder.Services.AddValidatorsFromAssemblyContaining<AssignTripRequestDtoValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CancelTripRequestDtoValidator>();
 builder.Services.AddScoped<IValidator<RegisterRequestDto>, RegisterRequestValidator>();
+builder.Services.AddScoped<IValidator<ResetPasswordRequestDto>, ResetPasswordRequestValidator>();
 // The TruckDtoValidator..
 builder.Services.AddValidatorsFromAssemblyContaining<TruckRequestDtoValidator>();
 // registering the db context here..

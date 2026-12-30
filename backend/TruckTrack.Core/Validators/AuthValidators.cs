@@ -57,4 +57,15 @@ public class RegisterRequestValidator : AbstractValidator<RegisterRequestDto>
             .Matches("[a-z]").WithMessage("Password needs a lowercase letter.")
             .Matches("[0-9]").WithMessage("Password needs a number.");
     }
+    public class ResetPasswordRequestValidator : AbstractValidator<ResetPasswordRequestDto>
+    {
+        public ResetPasswordRequestValidator()
+        {
+            RuleFor(x => x.Token).NotEmpty();
+            RuleFor(x => x.NewPassword)
+                .NotEmpty()
+                .MinimumLength(8)
+                .Matches("[A-Z]").Matches("[a-z]").Matches("[0-9]");
+        }
+    }
 }

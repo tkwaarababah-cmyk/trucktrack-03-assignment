@@ -19,7 +19,13 @@ export class AuthService {
     register(body: { fullName: string; email: string; phoneNumber: string; password: string }): Observable<void> {
     return this.http.post<void>(`${environment.apiUrl}/auth/register`, body);
   }
-  
+    forgotPassword(email: string): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/auth/forgot-password`, { email });
+  }
+
+  resetPassword(token: string, newPassword: string): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/auth/reset-password`, { token, newPassword });
+  }
   // the token info is part of every http request.
   getToken(): string | null {
     if (!this.isBrowser) return null;

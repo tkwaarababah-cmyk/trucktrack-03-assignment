@@ -25,4 +25,7 @@
     string Email,
     string PhoneNumber,
     string Password);
+
+    public record ForgotPasswordRequestDto(string Email);
+    public record ResetPasswordRequestDto(string Token, string NewPassword);
 }
