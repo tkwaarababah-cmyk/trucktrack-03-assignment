@@ -47,6 +47,8 @@ public class RegisterRequestValidator : AbstractValidator<RegisterRequestDto>
 {
     public RegisterRequestValidator()
     {
+        RuleFor(x => x.ConfirmPassword).Equal(x => x.Password).WithMessage("Passwords do not match.");
+
         RuleFor(x => x.FullName).NotEmpty().MaximumLength(100);
         RuleFor(x => x.Email).NotEmpty().EmailAddress().MaximumLength(100);
         RuleFor(x => x.PhoneNumber).NotEmpty().Matches(@"^\+?[0-9]{9,15}$");
@@ -61,6 +63,7 @@ public class RegisterRequestValidator : AbstractValidator<RegisterRequestDto>
     {
         public ResetPasswordRequestValidator()
         {
+            RuleFor(x => x.ConfirmPassword).Equal(x => x.NewPassword).WithMessage("Passwords do not match.");
             RuleFor(x => x.Token).NotEmpty();
             RuleFor(x => x.NewPassword)
                 .NotEmpty()

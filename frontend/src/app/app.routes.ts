@@ -26,6 +26,18 @@ export const routes: Routes = [
       import('./Pages/change-password/change-password').then((m) => m.ChangePassword),
   },
   {
+    path: 'register',
+    loadComponent: () => import('./Pages/register/register').then((m) => m.Register),
+  },
+    {
+    path: 'forgot-password',
+    loadComponent: () => import('./Pages/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () => import('./Pages/reset-password/reset-password').then((m) => m.ResetPassword),
+  },
+  {
     path: 'admin',
     canActivate: [roleGuard(['Admin', 'Dispatcher'])],
     loadChildren: () => import('./Pages/admin/admin.routes').then((m) => m.adminRoutes),
@@ -60,18 +72,7 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./Pages/my-trip-details/my-trip-details').then((m) => m.MyTripDetailsPage),
       },
-        {
-    path: 'register',
-    loadComponent: () => import('./Pages/register/register').then((m) => m.Register),
-  },
-    {
-    path: 'forgot-password',
-    loadComponent: () => import('./Pages/forgot-password/forgot-password').then((m) => m.ForgotPassword),
-  },
-  {
-    path: 'reset-password',
-    loadComponent: () => import('./Pages/reset-password/reset-password').then((m) => m.ResetPassword),
-  },
+        
     ],
   },
 ];

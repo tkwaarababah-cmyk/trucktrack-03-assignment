@@ -21,11 +21,8 @@
 
     public record ChangePasswordRequestDto(string CurrentPassword, string NewPassword);
     public record RegisterRequestDto(
-    string FullName,
-    string Email,
-    string PhoneNumber,
-    string Password);
+     string FullName, string Email, string PhoneNumber, string Password, string ConfirmPassword);
 
     public record ForgotPasswordRequestDto(string Email);
-    public record ResetPasswordRequestDto(string Token, string NewPassword);
+    public record ResetPasswordRequestDto(string Token, string NewPassword, string ConfirmPassword);
 }
